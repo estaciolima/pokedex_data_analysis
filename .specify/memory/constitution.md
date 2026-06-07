@@ -1,50 +1,63 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: template → 1.0.0
+Modified principles:
+- Data Integrity
+- Dashboard Delivery
+- Reproducible Analysis
+- Minimal Complexity
+- Transparent Documentation
+Added sections:
+- Data & Delivery Constraints
+- Development Workflow
+Removed sections:
+- none
+Templates requiring updates:
+- .specify/templates/plan-template.md ✅ reviewed
+- .specify/templates/spec-template.md ✅ reviewed
+- .specify/templates/tasks-template.md ✅ reviewed
+- .specify/templates/commands/*.md ⚠ none found for review
+Follow-up TODOs:
+- none
+-->
+
+# Pokedex Data Analysis Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Data Integrity
+All datasets MUST be validated before analysis, with schema checks, source provenance, and anomaly detection enforced. This ensures the dashboard is built on reliable inputs and avoids misleading results from corrupted or incomplete data.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Dashboard Delivery
+The project exists to deliver a data dashboard as the final artifact; every analysis decision MUST support a clear visualization outcome, actionable insight, or user-facing summary. Work that does not directly contribute to the dashboard's correctness or usability is out of scope.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Reproducible Analysis
+All analysis workflows MUST be reproducible from raw inputs to final dashboard output, including scripts, parameter settings, and data transformations. Reproducibility guarantees that results can be audited, rerun, and updated with new data.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Minimal Complexity
+The implementation MUST remain as simple as necessary for the dashboard's requirements. Avoid unnecessary technology stacks, custom infrastructure, or over-engineered components unless a documented need justifies them.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Transparent Documentation
+Every data source, transformation, and dashboard metric MUST be documented in plain language. Documentation MUST include assumptions, limitations, and validation checks so stakeholders can understand and trust the final dashboard.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Data & Delivery Constraints
+- Final deliverable MUST be a dashboard based on the project template.
+- The dashboard MUST present metrics and visuals that are directly traceable to validated source data.
+- Use lightweight, maintainable tooling and avoid dependencies that do not support the dashboard use case.
+- Keep scope limited to the bare minimum data processing and visualization required for a working, demonstrable dashboard.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+- Start with a clear spec that defines the dashboard's required views, key metrics, and success criteria.
+- Build analysis components in small, verifiable increments that can be validated against sample data and dashboard mockups.
+- Review changes through documented checkpoints: data validation, reproducibility, and dashboard rendering.
+- Preserve a single source of truth for dashboard computations and avoid duplicated logic across reports or scripts.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution is the authoritative guide for project decision making. All work MUST be evaluated against these principles before being accepted.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Amendments require a documented rationale and a revision of this constitution.
+- Version changes MUST follow semantic versioning: MAJOR for governance or principle restructures, MINOR for new principles or meaningful guidance expansions, PATCH for wording and clarification updates.
+- Compliance reviews SHOULD occur at each planning checkpoint and before final dashboard delivery.
+- Any deviation from these principles MUST be justified in the project record with explicit acceptance criteria.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-06-07 | **Last Amended**: 2026-06-07
